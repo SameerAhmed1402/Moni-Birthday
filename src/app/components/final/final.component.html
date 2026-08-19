@@ -1,0 +1,17 @@
+<section id="final" class="final">
+  <div class="confetti-layer" #confettiLayer></div>
+
+  <div class="gift-trigger" *ngIf="!opened()">
+    <h2 class="final-title" appRevealOnScroll>One Last Surprise 🎁</h2>
+    <button class="gift-btn" appRevealOnScroll type="button" (click)="open()">Open Me ❤️</button>
+  </div>
+
+  <div class="final-content" [class.show]="opened()" *ngIf="opened()">
+    <h2 class="final-title">Happy Birthday, My Love ❤️</h2>
+    <p class="final-msg">{{ message }}</p>
+    <p class="final-signoff">Here's to all the memories we've made and all the ones still waiting for us.</p>
+    <div class="final-photo">
+      <img [src]="finalPhoto" alt="A favorite memory">
+    </div>
+  </div>
+</section>

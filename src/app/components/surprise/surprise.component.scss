@@ -1,0 +1,39 @@
+.surprise {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, var(--plum), var(--ink-deeper) 80%);
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
+  padding: 0 6vw;
+}
+
+.ghost-btn {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-soft);
+  padding: 0.9rem 2rem;
+  border-radius: 40px;
+  letter-spacing: 0.03em;
+  transition: all 0.35s var(--ease);
+
+  &:hover { background: var(--gold); color: var(--ink-deeper); }
+}
+
+.surprise-reveal {
+  max-width: 520px;
+  margin-top: 2rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--pink-soft);
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition: all 0.8s var(--ease);
+
+  &.show { opacity: 1; transform: none; }
+}

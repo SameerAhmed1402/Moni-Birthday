@@ -1,0 +1,25 @@
+<div id="loader" class="loader" [class.hidden]="!loading()">
+  <div class="loader-heart"></div>
+  <div class="loader-text">loading something special…</div>
+</div>
+
+<app-particle-field></app-particle-field>
+
+<app-nav [brand]="config.navBrand"></app-nav>
+
+<main>
+  <app-hero [girlfriendName]="config.girlfriendName"></app-hero>
+  <app-story [entries]="config.timeline"></app-story>
+  <app-memories [photos]="config.gallery"></app-memories>
+  <app-open-when [cards]="config.openWhen"></app-open-when>
+  <app-reasons [reasons]="config.reasons"></app-reasons>
+  <app-song [song]="config.song"></app-song>
+  <app-surprise [message]="config.surpriseMessage"></app-surprise>
+  <app-final
+    [message]="config.finalMessage"
+    [finalPhoto]="config.finalPhoto"
+    (giftOpened)="onGiftOpened()"
+  ></app-final>
+</main>
+
+<footer>made with ❤️ — a private little corner of the internet, just for us</footer>

@@ -1,0 +1,19 @@
+<section id="openwhen" class="open-when">
+  <span class="section-eyebrow" appRevealOnScroll>Chapter Three</span>
+  <h2 class="section-title" appRevealOnScroll>Open <em>When...</em></h2>
+  <p class="section-sub" appRevealOnScroll>Words for the Days You Need Them</p>
+
+  <div class="card-grid">
+    <button
+      class="envelope-card"
+      appRevealOnScroll
+      *ngFor="let card of cards"
+      [class.opened]="card.opened"
+      type="button"
+      (click)="toggle(card)"
+    >
+      <span class="label">{{ card.label }}</span>
+      <span class="msg">{{ card.message }}</span>
+    </button>
+  </div>
+</section>

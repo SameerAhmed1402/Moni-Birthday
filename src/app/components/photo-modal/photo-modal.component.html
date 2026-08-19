@@ -1,0 +1,10 @@
+<div class="modal-overlay" [class.open]="!!photo" (click)="close()">
+  <button class="modal-close" type="button" (click)="close()" aria-label="Close">&times;</button>
+  <div class="modal-box" *ngIf="photo" (click)="$event.stopPropagation()">
+    <img [src]="photo.src" [alt]="photo.caption">
+    <div class="modal-info">
+      <h4>{{ photo.caption }}</h4>
+      <p *ngIf="photo.date">{{ photo.date }}</p>
+    </div>
+  </div>
+</div>

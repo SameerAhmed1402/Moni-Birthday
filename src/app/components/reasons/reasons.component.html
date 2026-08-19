@@ -1,0 +1,12 @@
+<section id="reasons" class="reasons">
+  <span class="section-eyebrow" appRevealOnScroll>Chapter Four</span>
+  <h2 class="section-title" appRevealOnScroll>Reasons I Love You ❤️</h2>
+  <p class="section-sub" appRevealOnScroll>I could fill a hundred pages. Here are ten, for now.</p>
+
+  <div class="reasons-grid">
+    <div class="reason-card" appRevealOnScroll *ngFor="let reason of reasons; let i = index">
+      <span class="reason-num">{{ pad(i) }}</span>
+      &ldquo;{{ reason }}&rdquo;
+    </div>
+  </div>
+</section>

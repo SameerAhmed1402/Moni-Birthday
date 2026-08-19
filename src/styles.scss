@@ -1,0 +1,113 @@
+/* ============================================================
+   GLOBAL DESIGN TOKENS
+   Every component references these CSS custom properties —
+   change the palette or fonts here and it updates everywhere.
+   ============================================================ */
+:root {
+  --ink-deep: #1b0f2e;
+  --ink-deeper: #120a1f;
+  --plum: #3a1f52;
+  --burgundy: #5c1f34;
+  --pink: #f0b8c9;
+  --pink-soft: #f6d3de;
+  --cream: #f8f1e6;
+  --gold: #d3ab6d;
+  --gold-soft: #e8cf9c;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Poppins', sans-serif;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ink-deep);
+  color: var(--cream);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--gold-soft);
+  color: var(--ink-deeper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Shared scroll-reveal state, toggled by the RevealOnScrollDirective */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+
+  &.in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Shared section shell, used by every "chapter" component */
+.section-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.section-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: var(--cream);
+  margin-bottom: 1rem;
+
+  em {
+    color: var(--pink);
+    font-style: italic;
+  }
+}
+
+.section-sub {
+  color: var(--pink-soft);
+  opacity: 0.8;
+  max-width: 560px;
+  font-weight: 300;
+  margin-bottom: 3.5rem;
+}

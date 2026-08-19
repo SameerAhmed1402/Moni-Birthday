@@ -1,0 +1,23 @@
+<section id="memories" class="memories">
+  <span class="section-eyebrow" appRevealOnScroll>Chapter Two</span>
+  <h2 class="section-title" appRevealOnScroll>Pieces of  <em>Us</em></h2>
+  <p class="section-sub" appRevealOnScroll>A story I never want to reach the end of.</p>
+
+  <div class="gallery">
+    <div
+      class="gallery-item"
+      appRevealOnScroll
+      *ngFor="let photo of photos"
+      (click)="open(photo)"
+      tabindex="0"
+      role="button"
+      [attr.aria-label]="'Open photo: ' + photo.caption"
+      (keydown.enter)="open(photo)"
+    >
+      <img [src]="photo.src" [alt]="photo.caption" loading="lazy">
+      <div class="gallery-caption">{{ photo.caption }}</div>
+    </div>
+  </div>
+</section>
+
+<app-photo-modal [photo]="activePhoto()" (closed)="close()"></app-photo-modal>

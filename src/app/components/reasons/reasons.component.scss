@@ -1,0 +1,45 @@
+.reasons {
+  padding: 8rem 6vw;
+  background: var(--burgundy);
+  position: relative;
+  z-index: 2;
+
+  .section-eyebrow { color: var(--pink-soft); }
+}
+
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.2rem;
+}
+
+.reason-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 1.6rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--cream);
+  transition: transform 0.4s var(--ease), background 0.4s var(--ease);
+
+  &:hover {
+    transform: translateY(-5px) rotate(-0.3deg);
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.reason-num {
+  display: block;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--gold-soft);
+  margin-bottom: 0.7rem;
+}
+
+@media (max-width: 760px) {
+  .reasons { padding: 5.5rem 6vw; }
+}

@@ -1,0 +1,20 @@
+<section id="song" class="song">
+  <span class="section-eyebrow" appRevealOnScroll>Chapter Five</span>
+  <h2 class="section-title" appRevealOnScroll>Our Song 🎵</h2>
+
+  <div class="song-card" appRevealOnScroll>
+    <div class="vinyl" [class.spinning]="playing()"></div>
+    <div class="song-title">{{ song.title }}</div>
+    <div class="song-artist">{{ song.artist }}</div>
+
+    <button class="play-btn" type="button" (click)="toggle()" aria-label="Play our song">
+      {{ playing() ? '❚❚' : '▶' }}
+    </button>
+
+    <audio #audioEl [src]="song.songSrc" preload="none" loop></audio>
+
+    <div class="visualizer" [class.active]="playing()">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+</section>

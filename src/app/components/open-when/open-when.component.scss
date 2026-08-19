@@ -1,0 +1,60 @@
+.open-when {
+  padding: 8rem 6vw;
+  background: linear-gradient(180deg, var(--ink-deep), var(--burgundy) 130%);
+  position: relative;
+  z-index: 2;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.4rem;
+}
+
+.envelope-card {
+  position: relative;
+  min-height: 180px;
+  border-radius: 16px;
+  padding: 1.6rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  text-align: left;
+  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease);
+  color: var(--cream);
+
+  &:hover { transform: translateY(-6px); border-color: var(--gold); }
+
+  .label {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-style: italic;
+    transition: opacity 0.3s var(--ease);
+  }
+
+  .msg {
+    position: absolute;
+    inset: 0;
+    padding: 1.6rem;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, var(--burgundy), var(--plum));
+    opacity: 0;
+    transform: scale(0.9) rotateX(10deg);
+    transition: all 0.5s var(--ease);
+    font-weight: 300;
+    font-size: 0.95rem;
+  }
+
+  &.opened {
+    .msg { opacity: 1; transform: none; }
+    .label { opacity: 0; }
+  }
+}
+
+@media (max-width: 760px) {
+  .open-when { padding: 5.5rem 6vw; }
+}

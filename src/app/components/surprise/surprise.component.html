@@ -1,0 +1,16 @@
+<section id="surprise" class="surprise">
+  <span class="section-eyebrow" appRevealOnScroll>Chapter Six</span>
+  <h2 class="section-title" appRevealOnScroll>If I could give you one thing...</h2>
+
+  <button
+    class="ghost-btn"
+    appRevealOnScroll
+    type="button"
+    *ngIf="!revealed()"
+    (click)="reveal()"
+  >
+    Click to find out ❤️
+  </button>
+
+  <p class="surprise-reveal" [class.show]="revealed()">{{ message }}</p>
+</section>
